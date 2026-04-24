@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Bank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 40%, rgba(79, 70, 229, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(59, 130, 246, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .bank-container {
+            background: rgba(30, 30, 45, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bank-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .balance-card {
+            background: rgba(40, 40, 60, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+        
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        }
+        
+        .balance-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .luxury-btn {
+            background: rgba(79, 70, 229, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .luxury-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .luxury-btn:hover::before {
+            left: 100%;
+        }
+        
+        .luxury-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .luxury-btn:active {
+            transform: translateY(0);
+        }
+        
+        .luxury-input {
+            background: rgba(138, 43, 226, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        
+        .luxury-input:focus {
+            outline: none;
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: rgba(138, 43, 226, 0.15);
+        }
+        
+        .cash-gradient {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .bank-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .balance-amount {
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .icon-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(22, 163, 74, 0.1) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.1) 100%);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-lg p-6">
+        <div class="bank-container p-8 relative">
+            <!-- Header -->
+            <div class="text-center mb-8 relative">
+                <div class="icon-glow mb-4">
+                    <i class="fas fa-university text-5xl text-white pulse-animation"></i>
+                </div>
+                <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">Luxury Bank</h1>
+                <p class="text-gray-300 text-sm tracking-wide" id="bankType">Premium Banking Services</p>
+            </div>
+
+            <!-- Balance Display -->
+            <div class="mb-8">
+                <div class="balance-card p-8 text-center slide-in cursor-pointer hover:border-blue-500/50 transition-all" onclick="showTransactions()">
+                    <div class="flex items-center justify-center mb-4">
+                        <i class="fas fa-piggy-bank text-blue-400 mr-3 text-2xl"></i>
+                        <p class="text-gray-300 text-lg font-medium">Bank Balance</p>
+                        <i class="fas fa-chevron-down text-gray-400 ml-2 text-sm"></i>
+                    </div>
+                    <div class="text-2xl font-bold bank-gradient" id="bankBalance">$0</div>
+                    <p class="text-gray-400 text-xs mt-2">Click to view transactions</p>
+                </div>
+                
+                <!-- Transaction History -->
+                <div id="transactionHistory" class="hidden">
+                    <div class="balance-card p-6 slide-in">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-white">Recent Transactions</h3>
+                            <button onclick="hideTransactions()" class="text-gray-400 hover:text-white">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div id="transactionList" class="space-y-2 max-h-64 overflow-y-auto">
+                            <!-- Transactions will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="space-y-4 mb-8">
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="showWithdraw()" class="luxury-btn text-white py-4 px-6 font-semibold flex items-center justify-center group">
+                        <i class="fas fa-arrow-up mr-2 group-hover:animate-bounce"></i>
+                        <span>Withdraw</span>
+                    </button>
+                    <button onclick="showDeposit()" class="luxury-btn text-white py-4 px-6 font-semibold flex items-center justify-center group">
+                        <i class="fas fa-arrow-down mr-2 group-hover:animate-bounce"></i>
+                        <span>Deposit</span>
+                    </button>
+                </div>
+                <button onclick="showTransfer()" class="luxury-btn text-white py-4 px-6 font-semibold flex items-center justify-center group w-full">
+                    <i class="fas fa-exchange-alt mr-2 group-hover:animate-spin"></i>
+                    <span>Transfer Funds</span>
+                </button>
+            </div>
+
+            <!-- Action Forms -->
+            <div id="actionForm" class="hidden space-y-4">
+                <div id="withdrawForm" class="hidden slide-in">
+                    <input type="number" id="withdrawAmount" placeholder="Enter withdrawal amount" 
+                           class="luxury-input w-full p-4 text-white placeholder-gray-400 mb-4">
+                    <button onclick="withdraw()" class="luxury-btn w-full bg-red-500/20 border-red-500/30 text-red-400 py-4 px-6 font-semibold">
+                        <i class="fas fa-arrow-up mr-2"></i>Withdraw Funds
+                    </button>
+                </div>
+                <div id="depositForm" class="hidden slide-in">
+                    <input type="number" id="depositAmount" placeholder="Enter deposit amount" 
+                           class="luxury-input w-full p-4 text-white placeholder-gray-400 mb-4">
+                    <button onclick="deposit()" class="luxury-btn w-full bg-green-500/20 border-green-500/30 text-green-400 py-4 px-6 font-semibold">
+                        <i class="fas fa-arrow-down mr-2"></i>Deposit Funds
+                    </button>
+                </div>
+                <div id="transferForm" class="hidden slide-in">
+                    <select id="targetPlayer" class="luxury-input w-full p-4 text-white border-white/10 mb-4">
+                        <option value="" class="text-gray-400">Select Player</option>
+                    </select>
+                    <input type="number" id="transferAmount" placeholder="Enter transfer amount" 
+                           class="luxury-input w-full p-4 text-white placeholder-gray-400 mb-4">
+                    <button onclick="transfer()" class="luxury-btn w-full bg-blue-500/20 border-blue-500/30 text-blue-400 py-4 px-6 font-semibold">
+                        <i class="fas fa-exchange-alt mr-2"></i>Transfer Funds
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="message" class="hidden p-4 rounded-lg mb-4 slide-in"></div>
+
+            <!-- Close Button -->
+            <button onclick="closeBank()" class="luxury-btn w-full bg-gray-500/20 border-gray-500/30 text-gray-400 py-4 px-6 font-semibold hover:text-white transition-colors">
+                <i class="fas fa-times mr-2"></i>Close Banking
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
